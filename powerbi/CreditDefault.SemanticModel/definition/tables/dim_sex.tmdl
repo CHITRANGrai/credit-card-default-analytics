@@ -1,0 +1,18 @@
+table dim_sex
+
+	column sex_key
+		dataType: int64
+		sourceColumn: sex_key
+
+	column sex_label
+		dataType: string
+		sourceColumn: sex_label
+
+	partition dim_sex = m
+		mode: import
+		source =
+			let
+				Source = Csv.Document(File.Contents("C:\\Users\\angry\\Downloads\\analytics-portfolio\\credit-card-default-analytics\\powerbi\\csv\\dim_sex.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars=true])
+			in
+				Promoted

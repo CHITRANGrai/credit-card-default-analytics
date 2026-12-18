@@ -1,0 +1,15 @@
+relationship education
+	fromColumn: fact_clients.education_label
+	toColumn: dim_education.education_label
+
+relationship marriage
+	fromColumn: fact_clients.marriage_label
+	toColumn: dim_marriage.marriage_label
+
+relationship sex
+	fromColumn: fact_clients.sex_label
+	toColumn: dim_sex.sex_label
+
+relationship limit
+	fromColumn: fact_clients.limit_band
+	toColumn: dim_limit.limit_band

@@ -1,0 +1,130 @@
+{
+  "rows": 30000,
+  "defaults": 6636,
+  "default_rate": 0.2212,
+  "sep_delayed_clients": 6818,
+  "sep_delayed_default_rate": 0.5029334115576415,
+  "sep_current_default_rate": 0.13834009145026313,
+  "aug_delayed_clients": 4438,
+  "aug_delayed_default_rate": 0.5579089680036052,
+  "sep_delay_share": 0.22726666666666667,
+  "aug_delay_share": 0.14793333333333333,
+  "low_limit_default_rate": 0.31787389265242316,
+  "high_limit_default_rate": 0.11165048543689321,
+  "low_limit_clients": 7676,
+  "high_limit_clients": 206,
+  "graduate_default_rate": 0.19234766178554558,
+  "high_school_default_rate": 0.2515761643278422,
+  "male_default_rate": 0.2416722745625841,
+  "female_default_rate": 0.20776280918727916,
+  "median_limit": 140000.0,
+  "median_age": 34.0,
+  "model_auc": 0.7138902123883887,
+  "model_holdout_rows": 7500,
+  "by_limit": [
+    {
+      "limit_band": "<=50k",
+      "clients": 7676,
+      "defaults": 2440,
+      "default_rate": 0.31787389265242316
+    },
+    {
+      "limit_band": "50-100k",
+      "clients": 4822,
+      "defaults": 1244,
+      "default_rate": 0.25798423890501865
+    },
+    {
+      "limit_band": "100-200k",
+      "clients": 7880,
+      "defaults": 1535,
+      "default_rate": 0.1947969543147208
+    },
+    {
+      "limit_band": "200-500k",
+      "clients": 9416,
+      "defaults": 1394,
+      "default_rate": 0.14804587935429056
+    },
+    {
+      "limit_band": "500k+",
+      "clients": 206,
+      "defaults": 23,
+      "default_rate": 0.11165048543689321
+    }
+  ],
+  "by_education": [
+    {
+      "education_label": "high school",
+      "clients": 4917,
+      "defaults": 1237,
+      "default_rate": 0.2515761643278422
+    },
+    {
+      "education_label": "university",
+      "clients": 14030,
+      "defaults": 3330,
+      "default_rate": 0.23734853884533144
+    },
+    {
+      "education_label": "graduate school",
+      "clients": 10585,
+      "defaults": 2036,
+      "default_rate": 0.19234766178554558
+    },
+    {
+      "education_label": "undocumented",
+      "clients": 345,
+      "defaults": 26,
+      "default_rate": 0.07536231884057971
+    },
+    {
+      "education_label": "others",
+      "clients": 123,
+      "defaults": 7,
+      "default_rate": 0.056910569105691054
+    }
+  ],
+  "by_marriage": [
+    {
+      "marriage_label": "others",
+      "clients": 323,
+      "defaults": 84,
+      "default_rate": 0.26006191950464397
+    },
+    {
+      "marriage_label": "married",
+      "clients": 13659,
+      "defaults": 3206,
+      "default_rate": 0.23471703638626545
+    },
+    {
+      "marriage_label": "single",
+      "clients": 15964,
+      "defaults": 3341,
+      "default_rate": 0.20928338762214985
+    },
+    {
+      "marriage_label": "undocumented",
+      "clients": 54,
+      "defaults": 5,
+      "default_rate": 0.09259259259259259
+    }
+  ],
+  "by_sex": [
+    {
+      "sex_label": "male",
+      "clients": 11888,
+      "defaults": 2873,
+      "default_rate": 0.2416722745625841
+    },
+    {
+      "sex_label": "female",
+      "clients": 18112,
+      "defaults": 3763,
+      "default_rate": 0.20776280918727916
+    }
+  ],
+  "undocumented_education": 345,
+  "undocumented_marriage": 54
+}

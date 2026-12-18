@@ -1,0 +1,20 @@
+# Credit default measures
+# Author: Chitrang
+
+Clients = COUNTROWS ( fact_clients )
+Defaults = SUM ( fact_clients[defaulted] )
+Default Rate = DIVIDE ( [Defaults], [Clients] )
+September Delayed = SUM ( fact_clients[sep_delayed] )
+August Delayed = SUM ( fact_clients[aug_delayed] )
+September Delay Rate = DIVIDE ( [September Delayed], [Clients] )
+August Delay Rate = DIVIDE ( [August Delayed], [Clients] )
+Delay Rate Change = [September Delay Rate] - [August Delay Rate]
+Average Limit = AVERAGE ( fact_clients[limit_bal] )
+Average September Bill = AVERAGE ( fact_clients[bill_amt1] )
+Average August Bill = AVERAGE ( fact_clients[bill_amt2] )
+Bill Change = [Average September Bill] - [Average August Bill]
+Share of Defaults = DIVIDE ( [Defaults], CALCULATE ( [Defaults], ALLSELECTED ( fact_clients ) ) )
+Limit Rank = RANKX ( ALLSELECTED ( dim_limit ), [Default Rate], , DESC, DENSE )
+Running Defaults = CALCULATE ( [Defaults], FILTER ( ALLSELECTED ( dim_limit ), dim_limit[limit_key] <= MAX ( dim_limit[limit_key] ) ) )
+Delayed Default Rate = CALCULATE ( [Default Rate], fact_clients[sep_delayed] = 1 )
+Current Default Rate = CALCULATE ( [Default Rate], fact_clients[sep_delayed] = 0 )

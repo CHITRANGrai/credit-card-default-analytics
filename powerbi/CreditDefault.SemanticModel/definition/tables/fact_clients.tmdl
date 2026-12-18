@@ -1,0 +1,74 @@
+table fact_clients
+
+	column client_id
+		dataType: int64
+		sourceColumn: client_id
+
+	column limit_bal
+		dataType: int64
+		sourceColumn: limit_bal
+
+	column sex_label
+		dataType: string
+		sourceColumn: sex_label
+
+	column education_label
+		dataType: string
+		sourceColumn: education_label
+
+	column marriage_label
+		dataType: string
+		sourceColumn: marriage_label
+
+	column age
+		dataType: int64
+		sourceColumn: age
+
+	column pay_0
+		dataType: int64
+		sourceColumn: pay_0
+
+	column pay_2
+		dataType: int64
+		sourceColumn: pay_2
+
+	column bill_amt1
+		dataType: int64
+		sourceColumn: bill_amt1
+
+	column bill_amt2
+		dataType: int64
+		sourceColumn: bill_amt2
+
+	column pay_amt1
+		dataType: int64
+		sourceColumn: pay_amt1
+
+	column defaulted
+		dataType: int64
+		sourceColumn: defaulted
+
+	column limit_band
+		dataType: string
+		sourceColumn: limit_band
+
+	column sep_delayed
+		dataType: int64
+		sourceColumn: sep_delayed
+
+	column aug_delayed
+		dataType: int64
+		sourceColumn: aug_delayed
+
+	partition fact_clients = m
+		mode: import
+		source =
+			let
+				Source = Csv.Document(File.Contents("C:\\Users\\angry\\Downloads\\analytics-portfolio\\credit-card-default-analytics\\powerbi\\csv\\fact_clients.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars=true])
+			in
+				Promoted
+
+	measure Clients = COUNTROWS(fact_clients)
+	measure Defaults = SUM(fact_clients[defaulted])
+	measure 'Default Rate' = DIVIDE([Defaults], [Clients])

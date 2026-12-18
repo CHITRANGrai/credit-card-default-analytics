@@ -1,0 +1,14 @@
+{
+  "name": "Chitrang Credit",
+  "dataColors": [
+    "#1B3A4B",
+    "#B45309",
+    "#0F6E56",
+    "#1D4E89",
+    "#7C3AED",
+    "#BE123C"
+  ],
+  "background": "#F6F4F1",
+  "foreground": "#1B3A4B",
+  "tableAccent": "#1B3A4B"
+}
