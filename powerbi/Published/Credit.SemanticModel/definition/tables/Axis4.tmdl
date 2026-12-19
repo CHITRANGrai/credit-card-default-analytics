@@ -1,0 +1,18 @@
+table 'Axis4'
+	lineageTag: aa031c91-3d1a-5792-afbf-b67ef31d25f8
+
+	column 'Sex'
+		dataType: string
+		lineageTag: 3b89eb6b-26e4-5a30-b5f7-b29102e419d8
+		summarizeBy: none
+		sourceColumn: Sex
+
+	partition 'Axis4' = m
+		mode: import
+		source =
+			let
+				Source = Csv.Document(File.Contents("C:\Users\angry\Downloads\analytics-portfolio\credit-card-default-analytics\powerbi\Published\csv\Axis4.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				Typed = Table.TransformColumnTypes(Headers, {{"Sex", type text}}, "en-US")
+			in
+				Typed

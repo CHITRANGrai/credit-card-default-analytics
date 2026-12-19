@@ -1,0 +1,18 @@
+table 'Axis3'
+	lineageTag: c5776ca8-9e69-522f-ba46-7773f1c9455a
+
+	column 'Marital status'
+		dataType: string
+		lineageTag: 84893d6d-8ed1-5df0-8999-12d1f91778ca
+		summarizeBy: none
+		sourceColumn: Marital status
+
+	partition 'Axis3' = m
+		mode: import
+		source =
+			let
+				Source = Csv.Document(File.Contents("C:\Users\angry\Downloads\analytics-portfolio\credit-card-default-analytics\powerbi\Published\csv\Axis3.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				Typed = Table.TransformColumnTypes(Headers, {{"Marital status", type text}}, "en-US")
+			in
+				Typed

@@ -1,0 +1,18 @@
+table 'Axis2'
+	lineageTag: 47da039a-17f4-52dd-9511-53dec7c51339
+
+	column 'Education'
+		dataType: string
+		lineageTag: 1569996b-b541-5c05-be0a-88c525171019
+		summarizeBy: none
+		sourceColumn: Education
+
+	partition 'Axis2' = m
+		mode: import
+		source =
+			let
+				Source = Csv.Document(File.Contents("C:\Users\angry\Downloads\analytics-portfolio\credit-card-default-analytics\powerbi\Published\csv\Axis2.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				Typed = Table.TransformColumnTypes(Headers, {{"Education", type text}}, "en-US")
+			in
+				Typed

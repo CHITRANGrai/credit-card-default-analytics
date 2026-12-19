@@ -1,0 +1,87 @@
+[
+  {
+    "query": "EVALUATE CALCULATETABLE(ROW(\"m0\", [Default rate], \"m1\", [Clients], \"m2\", [Defaults], \"m3\", [Median limit TWD], \"m4\", [September delay rate], \"m5\", [August delay rate], \"m6\", [Total limits TWD], \"m7\", [Average limit TWD], \"m8\", [Median age], \"m9\", [September delinquencies], \"m10\", [August delinquencies], \"m11\", [Billed TWD]))",
+    "expected": [
+      0.2212,
+      30000.0,
+      6636.0,
+      140000.0,
+      0.22726666666666667,
+      0.14793333333333333,
+      5024529680.0,
+      167484.32266666667,
+      34.0,
+      6818.0,
+      4438.0,
+      1536699927.0
+    ]
+  },
+  {
+    "query": "EVALUATE CALCULATETABLE(ROW(\"m0\", [Default rate], \"m1\", [Clients], \"m2\", [Defaults], \"m3\", [Median limit TWD], \"m4\", [September delay rate], \"m5\", [August delay rate], \"m6\", [Total limits TWD], \"m7\", [Average limit TWD], \"m8\", [Median age], \"m9\", [September delinquencies], \"m10\", [August delinquencies], \"m11\", [Billed TWD]), Axis1[Limit band] = \"200-500k\")",
+    "expected": [
+      0.14804587935429056,
+      9416.0,
+      1394.0,
+      300000.0,
+      0.1503823279524214,
+      0.06223449447748513,
+      2993987680.0,
+      317968.1053525913,
+      36.0,
+      1416.0,
+      586.0,
+      681494167.0
+    ]
+  },
+  {
+    "query": "EVALUATE CALCULATETABLE(ROW(\"m0\", [Default rate], \"m1\", [Clients], \"m2\", [Defaults], \"m3\", [Median limit TWD], \"m4\", [September delay rate], \"m5\", [August delay rate], \"m6\", [Total limits TWD], \"m7\", [Average limit TWD], \"m8\", [Median age], \"m9\", [September delinquencies], \"m10\", [August delinquencies], \"m11\", [Billed TWD]), Axis2[Education] = \"university\")",
+    "expected": [
+      0.23734853884533144,
+      14030.0,
+      3330.0,
+      110000.0,
+      0.23791874554526016,
+      0.16899501069137562,
+      2063286000.0,
+      147062.4376336422,
+      33.0,
+      3338.0,
+      2371.0,
+      752085642.0
+    ]
+  },
+  {
+    "query": "EVALUATE CALCULATETABLE(ROW(\"m0\", [Default rate], \"m1\", [Clients], \"m2\", [Defaults], \"m3\", [Median limit TWD], \"m4\", [September delay rate], \"m5\", [August delay rate], \"m6\", [Total limits TWD], \"m7\", [Average limit TWD], \"m8\", [Median age], \"m9\", [September delinquencies], \"m10\", [August delinquencies], \"m11\", [Billed TWD]), Axis3[Marital status] = \"single\")",
+    "expected": [
+      0.20928338762214985,
+      15964.0,
+      3341.0,
+      130000.0,
+      0.22055875720370835,
+      0.14419944875970936,
+      2496987680.0,
+      156413.66073665748,
+      29.0,
+      3521.0,
+      2302.0,
+      794199657.0
+    ]
+  },
+  {
+    "query": "EVALUATE CALCULATETABLE(ROW(\"m0\", [Default rate], \"m1\", [Clients], \"m2\", [Defaults], \"m3\", [Median limit TWD], \"m4\", [September delay rate], \"m5\", [August delay rate], \"m6\", [Total limits TWD], \"m7\", [Average limit TWD], \"m8\", [Median age], \"m9\", [September delinquencies], \"m10\", [August delinquencies], \"m11\", [Billed TWD]), Axis4[Sex] = \"female\")",
+    "expected": [
+      0.20776280918727916,
+      18112.0,
+      3763.0,
+      150000.0,
+      0.21886042402826855,
+      0.13615282685512367,
+      3080606000.0,
+      170086.46201413427,
+      33.0,
+      3964.0,
+      2466.0,
+      891407351.0
+    ]
+  }
+]

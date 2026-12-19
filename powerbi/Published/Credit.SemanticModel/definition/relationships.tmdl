@@ -1,0 +1,15 @@
+relationship 6be005ab-8d9f-5b04-b47f-cc5b11358f69
+	fromColumn: Activity.'Limit band'
+	toColumn: Axis1.'Limit band'
+
+relationship c9f02553-8e27-57f8-a317-2dff0706c798
+	fromColumn: Activity.'Education'
+	toColumn: Axis2.'Education'
+
+relationship f7630329-496e-5377-854c-80af8bf46c62
+	fromColumn: Activity.'Marital status'
+	toColumn: Axis3.'Marital status'
+
+relationship c9335ab3-3464-5d1a-ba93-76fc245b9fc1
+	fromColumn: Activity.'Sex'
+	toColumn: Axis4.'Sex'

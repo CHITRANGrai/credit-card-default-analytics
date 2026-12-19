@@ -1,0 +1,132 @@
+table 'Activity'
+	lineageTag: 733922d4-aa13-54d7-823d-fe9acb7c6cda
+
+	measure 'Default rate' = AVERAGE(Activity[Default flag])
+		formatString: 0.00%
+		lineageTag: b2e26015-edff-5510-9a7d-e04e8815832f
+
+	measure 'Clients' = COUNTROWS(Activity)
+		formatString: #,0
+		lineageTag: 5c9d2029-3bb6-56af-b19a-da617a9f0ef7
+
+	measure 'Defaults' = SUM(Activity[Default flag])
+		formatString: #,0
+		lineageTag: 680b0cbe-a2ee-5448-8f67-46bfa65ef336
+
+	measure 'Median limit TWD' = MEDIAN(Activity[Limit TWD])
+		formatString: #,0
+		lineageTag: c0c974e0-8502-5d0d-a8b8-da2684be492f
+
+	measure 'September delay rate' = AVERAGE(Activity[September delay])
+		formatString: 0.00%
+		lineageTag: 1d46cf5c-666c-5a9f-a7f1-a4ab3483e1ae
+
+	measure 'August delay rate' = AVERAGE(Activity[August delay])
+		formatString: 0.00%
+		lineageTag: 717f1c6b-bebd-5f2e-86d6-19ec5af2d8f5
+
+	measure 'Total limits TWD' = SUM(Activity[Limit TWD])
+		formatString: #,0
+		lineageTag: b79cfbc9-b0fe-5554-9f8f-1173e30f4cf8
+
+	measure 'Average limit TWD' = AVERAGE(Activity[Limit TWD])
+		formatString: #,0.00
+		lineageTag: 0ac86351-96de-52e2-a696-eede77fec438
+
+	measure 'Median age' = MEDIAN(Activity[Age])
+		formatString: #,0.00
+		lineageTag: ec42e833-7061-5ffd-bbac-0910515be833
+
+	measure 'September delinquencies' = SUM(Activity[September delay])
+		formatString: #,0
+		lineageTag: 91919c09-6455-55c3-9d40-da1cf3564530
+
+	measure 'August delinquencies' = SUM(Activity[August delay])
+		formatString: #,0
+		lineageTag: 14463ce5-d328-5a7d-980c-40c53a810ef6
+
+	measure 'Billed TWD' = SUM(Activity[September bill])
+		formatString: #,0
+		lineageTag: f6658a1f-9d03-5b0f-8b28-0cdfb2cc02f6
+
+	column 'Client'
+		dataType: int64
+		lineageTag: c319a4f4-df4b-5408-a680-07a67fb25e24
+		summarizeBy: none
+		sourceColumn: Client
+
+	column 'Limit band'
+		dataType: string
+		lineageTag: ecfd453f-64a0-5766-abda-b5147d96bbf0
+		summarizeBy: none
+		sourceColumn: Limit band
+
+	column 'Education'
+		dataType: string
+		lineageTag: d0ad519c-0703-5880-9632-4d40878855fc
+		summarizeBy: none
+		sourceColumn: Education
+
+	column 'Marital status'
+		dataType: string
+		lineageTag: 6ebc7055-c9fa-59d4-bb20-415e9a550064
+		summarizeBy: none
+		sourceColumn: Marital status
+
+	column 'Sex'
+		dataType: string
+		lineageTag: 938195fd-4353-548b-8718-fafa874d3a9b
+		summarizeBy: none
+		sourceColumn: Sex
+
+	column 'Limit TWD'
+		dataType: int64
+		lineageTag: b68d2765-96e8-5716-9b6e-461c3ddef078
+		summarizeBy: none
+		sourceColumn: Limit TWD
+
+	column 'Age'
+		dataType: int64
+		lineageTag: 5917ace1-a791-57ba-9e76-abe2bdc98506
+		summarizeBy: none
+		sourceColumn: Age
+
+	column 'September delay'
+		dataType: int64
+		lineageTag: e054c0fe-e72b-5ce7-bdbb-608d8d4e590c
+		summarizeBy: none
+		sourceColumn: September delay
+
+	column 'August delay'
+		dataType: int64
+		lineageTag: 6d452bad-9862-5131-8ba2-29c681a23280
+		summarizeBy: none
+		sourceColumn: August delay
+
+	column 'Default flag'
+		dataType: int64
+		lineageTag: c2708273-a0d0-5877-9b35-f36dd5626158
+		summarizeBy: none
+		sourceColumn: Default flag
+
+	column 'September bill'
+		dataType: int64
+		lineageTag: 5b6bedaf-84a8-5d94-90e9-76563858c564
+		summarizeBy: none
+		sourceColumn: September bill
+
+	column 'Payment'
+		dataType: int64
+		lineageTag: 5f26a265-4552-5354-891e-e48ec08fbfaa
+		summarizeBy: none
+		sourceColumn: Payment
+
+	partition 'Activity' = m
+		mode: import
+		source =
+			let
+				Source = Csv.Document(File.Contents("C:\Users\angry\Downloads\analytics-portfolio\credit-card-default-analytics\powerbi\Published\csv\Activity.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				Typed = Table.TransformColumnTypes(Headers, {{"Client", Int64.Type}, {"Limit band", type text}, {"Education", type text}, {"Marital status", type text}, {"Sex", type text}, {"Limit TWD", Int64.Type}, {"Age", Int64.Type}, {"September delay", Int64.Type}, {"August delay", Int64.Type}, {"Default flag", Int64.Type}, {"September bill", Int64.Type}, {"Payment", Int64.Type}}, "en-US")
+			in
+				Typed
